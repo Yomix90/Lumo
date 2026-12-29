@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.lumo" android:versionCode="3" android:versionName="1.2">
+<uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.CAMERA"/>
+<uses-feature android:name="android.hardware.camera" android:required="false"/>
+<uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
+<uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<application android:icon="@drawable/lumo" android:label="Lumo" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:extractNativeLibs="true">
+<activity android:name=".Main" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|uiMode">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+<intent-filter><action android:name="android.intent.action.SEND"/><action android:name="android.intent.action.SEND_MULTIPLE"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="*/*"/></intent-filter>
+</activity>
+<activity android:name=".Scan" android:exported="false" android:screenOrientation="portrait"/>
+<service android:name=".LinkService" android:exported="false" android:stopWithTask="true" android:foregroundServiceType="connectedDevice"/>
+<service android:name=".Keyboard" android:label="Lumo · AZERTY" android:exported="true" android:permission="android.permission.BIND_INPUT_METHOD">
+<intent-filter><action android:name="android.view.InputMethod"/></intent-filter>
+<meta-data android:name="android.view.im" android:resource="@xml/method"/>
+</service>
+<activity android:name=".QuickCopy" android:exported="false" android:taskAffinity="app.lumo.quick" android:excludeFromRecents="true" android:noHistory="true" android:theme="@android:style/Theme.Material.Light.Dialog.NoActionBar"/>
+</application>
+</manifest>

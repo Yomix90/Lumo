@@ -1,0 +1,4 @@
+/target/
+/build/
+signature.p12
+signature.pass

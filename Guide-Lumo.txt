@@ -1,0 +1,105 @@
+LUMO 1.2   |   Windows et Android
+Transférer du texte, des photos et des fichiers sur le réseau local
+
+Mets à jour les DEUX appareils. La version 1.2 utilise un nouveau protocole.
+Ferme l’ancien Lumo sur Windows puis ouvre Lumo-1.2.exe. Sur Android,
+installe le nouvel APK par-dessus le précédent. La signature reste la même.
+
+PREMIÈRE CONNEXION
+
+1. Sur Windows 10 ou 11 (64 bits), place Lumo-1.2.exe dans un dossier permanent
+   et ouvre-le. L’application est portable. Elle utilise Microsoft Edge
+   WebView2. L’exécutable ne possède pas de signature d’éditeur Windows.
+
+2. Sur Android 10 ou plus récent, ouvre Lumo.apk et installe-le. Tu peux
+   copier l’APK par câble USB pour cette première installation. L’application
+   est signée localement et distribuée en dehors de Google Play.
+
+3. Connecte le PC et le téléphone au même réseau de confiance. Le PC peut
+   aussi être relié à la box par câble Ethernet. Si Windows demande un accès
+   réseau, réserve-le au réseau privé de confiance. Respecte les consignes
+   informatiques de ton travail.
+
+4. Sur Windows, clique sur « Afficher mon QR code ». Sur Android, touche
+   « Scanner le QR code » dans Lumo et autorise la caméra. Vise le code
+   sur ton PC. Un seul scan suffit. Le code expire après deux minutes et
+   ne peut servir qu’une fois. Garde-le privé, même en partage d’écran.
+   La notification Android permet de retrouver Lumo ou de déconnecter le PC.
+
+5. Sans caméra, touche l’adresse du PC détectée sur Android ou saisis-la
+   manuellement. Confirme sur les deux appareils uniquement si les trois
+   groupes de caractères sont identiques et si tu as demandé cette connexion.
+
+COPIER ICI, COLLER LÀ
+
+• Sur le PC, copie du texte avec Ctrl + C. Sur le téléphone, fais un appui
+  long dans le champ de destination puis choisis « Coller ».
+
+• Garde ton clavier habituel. Sur Android, autorise les notifications de
+  Lumo. Copie le texte dans ton application, déroule les notifications et
+  touche « Copier vers le PC ». Tu peux alors faire Ctrl + V sur Windows.
+  Une petite fenêtre transitoire lit la copie puis se ferme. L’écran
+  principal de Lumo ne s’ouvre pas. Si la notification est masquée,
+  réactive-la dans les réglages Android ou reviens dans Lumo.
+
+• Android limite la lecture en arrière-plan au clavier actif. Avec ton
+  clavier habituel, Lumo ne peut donc pas transférer chaque copie Android
+  sans intervention. Si tu avais choisi Lumo comme clavier, utilise la
+  touche « Clavier » pour revenir à ton clavier précédent.
+
+• Le partage commence à la connexion et concerne les nouvelles copies de
+  texte brut jusqu’à 256 Kio. Aucun bouton « Envoyer » n’est nécessaire.
+  Ni les photos ni les fichiers ne partent automatiquement.
+
+• Les copies automatiques ne sont pas ajoutées à l’historique de Lumo.
+  Chaque nouvelle copie peut remplacer le presse-papiers de l’autre appareil.
+  Mets « Presse-papiers partagé » en pause avant de copier un mot de passe,
+  un code ou un document confidentiel. Les applications ne signalent pas
+  toujours les données sensibles. La pause sur un seul appareil suffit et
+  reste mémorisée. Réactive le partage sur ce même appareil pour reprendre.
+
+AU QUOTIDIEN
+
+• Envoi manuel — pour conserver un texte dans la liste des transferts de
+  la session ou envoyer un long texte, utilise la zone « Nouvel envoi ».
+
+• Photos et documents — ouvre « Fichiers » puis « Choisir des fichiers »
+  ou « Photos ». Vérifie la sélection puis envoie-la. Sur Windows, tu peux
+  aussi glisser des fichiers dans la fenêtre, coller une capture d’écran
+  ou utiliser Ctrl + Entrée pour envoyer.
+
+• Depuis une autre application Android — utilise « Partager », choisis
+  Lumo, vérifie le contenu et touche « Envoyer ».
+
+• Réception — les fichiers sont enregistrés dans Téléchargements > Lumo.
+  Sur Android, le bouton dossier ouvre les téléchargements. Si nécessaire,
+  utilise l’application Fichiers pour accéder au sous-dossier Lumo.
+  L’envoi est marqué « Envoyé » après confirmation par le destinataire.
+  Effacer l’historique conserve les fichiers enregistrés.
+
+• Fin de session — touche le bouton de déconnexion dans le panneau violet.
+  Un seul téléphone à la fois. Une nouvelle connexion demande un nouveau code.
+  Tu peux réduire Lumo sur Windows et utiliser d’autres applis sur Android.
+  Laisse Lumo en cours d’exécution. Les restrictions de batterie ou la mise
+  en veille peuvent suspendre la liaison. Le téléphone tente de rejoindre
+  automatiquement le même PC jusqu’à 90 fois. Les deux applications doivent
+  rester lancées et le PC doit garder son adresse réseau. Si une application
+  ferme, si le PC change d’adresse ou si les essais échouent, scanne un
+  nouveau QR code. Les copies effectuées hors connexion ne sont pas mises
+  en attente. Recopie le texte après le rétablissement de la liaison.
+
+LIMITES ET DÉPANNAGE
+
+• Jusqu’à 50 fichiers par sélection, 4 Gio par fichier et 2 Mio par texte.
+  Android utilise une copie temporaire. Prévois de l’espace libre pour
+  cette copie et le fichier final. Les dossiers peuvent être envoyés en ZIP.
+• Si le PC reste invisible, utilise le bouton d’actualisation et saisis
+  l’adresse manuellement. Un VPN, un réseau invité ou l’isolation des
+  appareils sur un Wi-Fi d’entreprise peuvent empêcher la connexion.
+  Lumo utilise le port 43872 en TCP pour les transferts et en UDP pour
+  la détection. Aucune redirection de port sur la box n’est nécessaire.
+• Si le transfert est interrompu, reconnecte les appareils et renvoie
+  le fichier. Il n’y a pas de reprise automatique.
+• La liaison est chiffrée par session. Les fichiers enregistrés restent
+  des fichiers ordinaires sur chaque appareil. Aucun compte n’est requis.
+  N’ouvre que les fichiers que tu attends d’un appareil de confiance.

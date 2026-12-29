@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:">
+<title>Lumo</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#1b203b;--sub:#656d88;--line:#e2e5f0;--violet:#5846ed;--tint:#efedff;--mint:#9af6d4;font:15px 'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#f6f7fb}
+body{margin:0}html{scrollbar-width:thin;scrollbar-color:#c8cbe0 transparent}button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:10px 14px;font-weight:600;border-radius:11px;transition:background .16s,transform .16s;white-space:nowrap;font-size:14px}
+button:active{transform:scale(.97)}button:disabled{opacity:.52;cursor:default}
+button:not(:disabled):hover{background:#e9e8fc;color:#4531c7}
+:focus-visible{outline:3px solid #aba3ff;outline-offset:2px}
+svg{flex:none;vertical-align:middle}
+header,.row,.brand,.status,.top,.address,.actions,.entry,.tag,.info{display:flex;align-items:center}
+header,.top,.address,.actions{justify-content:space-between;gap:10px}
+header{height:76px}.brand{font-weight:750;font-size:27px;letter-spacing:-1.2px;gap:10px}
+.row{gap:8px}.status{gap:8px;color:#636b80;font-size:13px;font-weight:600;margin-right:10px}
+.status:before{content:"";background:#f1a12c;box-shadow:0 0 0 4px #fff0d5;width:8px;height:8px;border-radius:50%}
+.on .status:before{background:#18aa7e;box-shadow:0 0 0 4px #d2f7eb}
+.on .status{color:#047758}
+.wrap{max-width:1190px;margin:auto;padding:0 34px 24px}
+.grid{display:grid;grid-template-columns: minmax(265px, .95fr) minmax(0,1.65fr);gap:20px}
+.card,.border{border:1px solid var(--line);background:white;box-shadow:0 3px 9px #20265004}
+.card{border-radius:22px;padding:23px;min-width:0}
+.link{background:linear-gradient(145deg,#6053f7 0%,#503bdb 66%,#4935cd);color:white;border:none;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.link>*{position:relative}.link:before,.link:after{pointer-events:none;content:'';position:absolute;top:-120px;left:30%;border:1px solid #ffffff1c;width:340px;height:340px;border-radius:50%}
+.link:after{top:-80px;left:40%}
+.tag{font-size:13px;font-weight:600;gap:8px;color:#f0efff}
+.link button{color:white;background:#ffffff19}
+.link button:not(:disabled):hover{color:white;background:#ffffff32}
+.icon{padding:8px;border-radius:10px}
+.illustration{display:block;margin:auto;width:100%;max-width:258px;height:130px}
+h1,h2,p{margin:0}h1{font-size:23px;line-height:1.2;letter-spacing:-.65px}
+h2{font-size:20px;letter-spacing:-.45px;font-weight:650}
+p{font-size:14px;line-height:1.5;color:var(--sub)}.link p{color:#ebeaff;margin:8px 0 4px}
+.address{padding:11px 14px;background:#21137840;border:1px solid #ffffff20;border-radius:14px;gap:5px}
+.address small{display:block;color:#dcdbff;font-size:12px;margin-bottom:4px}
+#ips,#peer{font-size:16px;font-weight:600;letter-spacing:.3px;line-height:1.3;overflow-wrap:anywhere}
+.composer{display:flex;flex-direction:column;gap:17px}
+.tabs{background:#f2f3f9;padding:4px;display:flex;border-radius:13px;gap:4px}
+.tabs button{flex:1;color:var(--sub);padding:9px 5px}
+.tabs button.active{background:white;color:var(--violet);box-shadow:0 1px 5px #3c427120;border-radius:10px}
+#textArea,#fileArea{min-height:142px;flex:1;display:flex;flex-direction:column;gap:8px}
+#textArea{border:1px solid #dfe2ef;border-radius:15px;padding:13px 15px 9px}
+#textArea:focus-within{border-color:#988bff;box-shadow:0 0 0 3px #f0eeff}
+textarea{display:block;resize:none;outline:none!important;border:none;width:100%;min-height:90px;flex:1;line-height:1.5;background:transparent;padding:0;user-select:text}
+textarea::placeholder{color:#8489a3}
+small,.sub{font-size:13px;color:var(--sub)}
+#chars{text-align:right;color:#777e98;font-size:12px}
+.primary{background:var(--violet);color:white;padding:13px 21px;box-shadow:0 4px 10px #5541f026}
+.primary:not(:disabled):hover{background:#4332ce;color:white}
+.light{background:var(--tint);color:#5140ce}
+#drop{flex-direction:column;background:#f8f8ff;color:var(--violet);border:1.5px dashed #bab6ed;border-radius:14px;flex:1;min-height:88px;padding:12px}
+#selection{max-height:143px;overflow:auto}
+#selection:empty{display:none}
+.actions .row{gap:5px}
+.history{margin-top:20px;min-height:168px}
+.history .top{margin-bottom:12px}
+.empty{padding:15px 0 8px;display:flex;align-items:center;justify-content:center;gap:16px}
+.empty strong{display:block;font-size:15px;margin-bottom:5px;font-weight:600}
+.tile{width:43px;height:43px;background:var(--tint);color:var(--violet);border-radius:13px;display:grid;place-items:center;flex:none}
+.empty .tile{width:54px;height:54px;border-radius:18px}
+.entry{gap:12px;border-top:1px solid #eceef6;padding:12px 0}
+.entry:first-child{border-top:none}
+.entry .meta{min-width:0;flex:1}
+.ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:14px}
+.meta small{display:block;margin-top:4px;font-size:12px}
+.incoming .tile{background:#dff9f0;color:#087d5e}
+.done{color:#108161}.fail{color:#c73753}
+.info{gap:6px;justify-content:center;margin-top:19px;font-size:12px;color:var(--sub)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20233e;color:white;width:max-content;max-width:90%;border-radius:13px;box-shadow:0 4px 25px #22264433;padding:13px 19px;z-index:15;font-size:14px}
+#ip{width:100%;min-width:0;flex:1;height:44px;font-size:16px;border:0;color:var(--ink);border-radius:11px;padding:0 12px}
+#mobileJoin button.primary{background:var(--mint);color:#153939;height:44px}
+#mobileJoin{display:grid;gap:8px}
+#found{display:flex;flex-wrap:wrap;gap:6px}
+#mobileJoin small{color:#f5f6ff;display:block}
+#overlay{position:fixed;inset:0;background:#11153375;display:grid;place-items:center;z-index:9;backdrop-filter:blur(4px);padding:18px}
+#overlay .card{max-width:396px;width:100%;padding:26px;box-shadow:0 15px 56px #21204233;display:grid;gap:16px;max-height:92vh;overflow:auto}
+#code{text-align:center;font:700 24px Consolas,monospace;background:var(--tint);color:var(--violet);border-radius:14px;padding:18px 2px;letter-spacing:1px}
+#detail{white-space:pre-wrap;overflow-wrap:anywhere;max-height:48vh;overflow:auto;color:var(--ink)}
+#veil{position:fixed;inset:8px;background:#efedfff7;border:2px dashed var(--violet);color:var(--violet);font-size:21px;font-weight:bold;display:grid;place-items:center;z-index:12;border-radius:20px;pointer-events:none}
+progress{width:100%;height:6px;accent-color:var(--violet)}
+.mobile .pc,body:not(.mobile) .phone,.on .offOnly,body:not(.on) .connected{display:none!important}
+@media(max-width:870px){.wrap{padding:0 18px 19px}.grid{gap:14px;grid-template-columns: minmax(238px,.85fr) minmax(0,1.45fr)}.card{padding:18px}.history{margin-top:14px}.actions button{padding:11px}.shortcut{display:none}}
+@media(max-width:730px){
+.grid{grid-template-columns:1fr}.wrap{max-width:610px;padding:0 15px 16px}header{height:67px}.brand{font-size:24px;gap:8px}.brand svg{width:34px}.folderText,.statusTextPc{display:none}.status{margin-right:4px;font-size:12px}
+.card{padding:17px;border-radius:19px}.link{gap:10px}.illustration{display:none}.link p{margin:5px 0 2px;font-size:13px}h1{font-size:21px}h2{font-size:18px}
+.composer{gap:13px}.tabs button{font-size:14px}#textArea,#fileArea{min-height:115px}textarea{min-height:70px;font-size:16px}
+.history{min-height:140px}.empty{padding:12px 0;gap:12px}.empty .tile{width:43px;height:43px}.empty strong{font-size:14px}.empty p{font-size:13px}
+.actions button{font-size:13px;gap:6px}.actions .primary{padding:13px 17px}
+.on .link{padding:12px 16px}.on .link .top,.on .link h1,.on .link p{display:none}
+.on .link .address{background:none;border:0;padding:0}.on .link>div:empty{display:none}
+.on #intro{display:none}.on .link{gap:0}.entry{gap:9px}.info{font-size:11px}
+}
+@media(max-width:370px){.wrap{padding:0 10px 14px}.card{padding:13px}.actions button{padding:10px 8px}.actions .primary{padding:12px}.status{font-size:11px}.brand{font-size:22px}.entry .light{font-size:12px;padding:8px}.history h2{font-size:17px}}
+.pairButton{width:100%;height:45px;background:var(--mint)!important;color:#143a34!important;border:1px solid #c2ffed;box-shadow:0 2px 8px #251a9a30}
+.pairButton:hover{filter:brightness(1.05)}
+.offOnly.pairButton{margin-top:2px}
+body:not(.on) .illustration{height:91px}
+.warnings{font-size:12px!important;line-height:1.35;color:#eeecff}
+.bar{margin-top:16px;border-radius:17px;padding:15px 20px;display:flex;gap:14px;align-items:center}
+.bar .copyInfo{flex:1;min-width:0}.bar p{font-size:13px;line-height:1.4;margin-top:3px}
+.bar strong{font-size:15px}.bar .light{padding:9px 11px}
+.bar #switch{background:#e7eaf4;color:#4a5062;display:flex;align-items:center;padding:7px 11px;font-size:13px}
+#switch:before{content:"";display:inline-block;width:29px;height:17px;background:radial-gradient(circle at 9px 50%,white 5px,transparent 6px),#878da5;border-radius:12px}
+#switch[aria-checked="true"]{background:#e1f9f0;color:#12654d}
+#switch[aria-checked="true"]:before{background:radial-gradient(circle at 20px 50%,white 5px,transparent 6px),#15936e}
+#qrPanel{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#15183085;backdrop-filter:blur(5px);padding:16px}
+#qrPanel .card{width:380px;max-width:100%;max-height:95vh;overflow:auto;text-align:center}
+#qrPanel canvas{display:block;width:min(285px,49vh,100%);margin:8px auto;image-rendering:pixelated}
+#qrPanel p{margin:9px auto;font-size:14px}
+#qrPanel .sub{color:#5943d2;font-weight:600}
+#qrPanel .border{margin-top:12px;width:100%}
+#kbdHelp{position:fixed;background:#14153570;display:grid;place-items:center;inset:0;z-index:10;padding:19px}
+#kbdHelp .card{max-width:400px;display:grid;gap:14px;overflow:auto;max-height:92vh}
+#kbdHelp button{white-space:normal}
+#pulse{font-size:12px;color:#0d7657;font-weight:600}
+.history{margin-top:16px;min-height:145px}
+.empty{padding:8px 0}
+@media(max-width:730px){
+.bar{display:grid;grid-template-columns:1fr auto;gap:8px 10px;padding:14px;margin:12px 0}
+.bar .tile{display:none}.bar .copyInfo{display:contents}
+.bar p,.bar #pulse,.bar #keyboardBtn{grid-column:1/-1}.bar #switch{grid-area:1/2;padding:8px}
+.bar #pulse:empty{display:none}
+.bar #keyboardBtn{width:100%}
+.on .link{gap:0}
+}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand"><svg width="40" height="40" viewBox="0 0 100 100"><rect width="100" height="100" rx="29" fill="#5846ed"/><g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M20 38H71L53 20" stroke="white"/><path d="M80 62H29L47 80" stroke="#9af6d4"/></g></svg>Lumo</div><div class="row"><span class="status" id="status">En attente</span><button class="border" title="Ouvrir les téléchargements" aria-label="Ouvrir les téléchargements" onclick="cmd('folder')"><i data-i="folder"></i><span class="folderText">Fichiers reçus</span></button></div></header>
+<main class="grid">
+<section class="card link">
+<div class="top"><span class="tag"><i data-i="wifi"></i>Réseau local</span><button class="icon offOnly" title="Actualiser" aria-label="Actualiser" onclick="scan()"><i data-i="refresh"></i></button><span class="connected"><i data-i="lock"></i></span></div>
+<svg class="illustration" viewBox="0 0 270 144" aria-hidden="true">
+<defs><linearGradient id="screen" x2="1" y2="1"><stop stop-color="#998dff"/><stop offset="1" stop-color="#7664ff"/></linearGradient></defs>
+<ellipse cx="136" cy="127" rx="108" ry="8" fill="#2f1caa" opacity=".4"/>
+<g transform="translate(20 27)"><rect x="7" width="144" height="94" rx="10" fill="#221865"/><rect x="11" y="3" width="136" height="86" rx="8" fill="#f1efff"/><rect x="16" y="8" width="126" height="76" rx="4" fill="url(#screen)"/>
+<path d="M16 63Q46 37 86 60T142 41V80Q142 84 138 84H20Q16 84 16 80Z" fill="#b8aeff" opacity=".65"/>
+<path d="M-3 89H161Q158 100 149 100H9Q-1 100 -3 89" fill="#ddd9ff"/><path d="M-3 89H161V93H-3" fill="#fff"/><path d="M61 89H98L95 93H64" fill="#a89bf9"/>
+<g transform="translate(55 24) rotate(-9 21 20)"><rect width="44" height="39" rx="8" fill="#fdfbff"/><circle cx="31" cy="11" r="4" fill="#ffbc5f"/><path d="M5 30L16 16L24 25L29 20L39 32H5" fill="#6051ef"/></g></g>
+<g transform="translate(184 20) rotate(7 27 51)"><rect width="55" height="105" rx="12" fill="#20165c"/><rect x="3" y="2" width="49" height="101" rx="10" fill="#fff"/><rect x="6" y="5" width="43" height="95" rx="8" fill="#a6f1dd"/><rect x="20" y="7" width="15" height="4" rx="2" fill="#28215d"/><path d="M20 95H35" stroke="#28215d" stroke-width="2" stroke-linecap="round"/><rect x="13" y="31" width="29" height="34" rx="5" fill="white"/><path d="M19 41H35M19 47H35M19 53H29" stroke="#5846ed" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="164" cy="70" r="23" fill="#4d37df" stroke="#c6bfff" stroke-width="2"/><path d="M151 65H175L167 57M177 75H153L161 83" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M165 3L168 13L178 16L168 19L165 29L162 19L152 16L162 13Z" fill="#9af6d4"/><circle cx="11" cy="65" r="3" fill="#ffcc77"/><path d="M251 76V90M244 83H258" stroke="#bdb5ff" stroke-width="3" stroke-linecap="round"/></svg>
+<div id="intro"><h1 id="title">Relier mon téléphone</h1><p id="hint">Ouvrez Lumo sur Android, sur le même Wi-Fi, puis sélectionnez ce PC.</p></div>
+<button class="pairButton offOnly" onclick="cmd('qr')"><i data-i="qr"></i><span id="qrLabel">Afficher mon QR code</span></button>
+<div class="address pc offOnly"><div><small>Adresse de ce PC</small><div id="ips">Recherche…</div></div><button class="icon" title="Copier l’adresse" aria-label="Copier l’adresse" id="copyIp"><i data-i="copy"></i></button></div>
+<div id="mobileJoin" class="phone offOnly"><div id="found"></div><small id="search">Recherche de PC à proximité…</small><form class="row" id="form"><input type="text" id="ip" placeholder="Adresse IP du PC" aria-label="Adresse IP du PC" inputmode="decimal" autocomplete="off" required><button class="primary" id="join">Relier</button></form></div>
+<div class="address connected"><div><small id="peerLabel">Téléphone Android</small><div id="peer"></div></div><button class="icon" title="Déconnecter" aria-label="Déconnecter" onclick="cmd('disconnect')"><i data-i="unlink"></i></button></div>
+</section>
+<section class="card composer">
+<div class="top"><h2>Nouvel envoi</h2><small class="pc shortcut">Ctrl + Entrée pour envoyer</small></div>
+<div class="tabs"><button id="textTab" class="active" onclick="mode(false)"><i data-i="type"></i>Texte</button><button id="fileTab" onclick="mode(true)"><i data-i="file"></i><span id="fileLabel">Fichiers</span></button></div>
+<div id="textArea"><textarea id="draft" aria-label="Texte à envoyer" placeholder="Écrivez ou collez du texte ici…" spellcheck="false"></textarea><span id="chars">0 caractère</span></div>
+<div id="fileArea" hidden><div id="selection"></div><button id="drop" onclick="cmd('pick')"><i data-i="upload"></i><span id="choose">Choisir des fichiers</span><small class="pc">ou déposez-les dans cette fenêtre</small></button></div>
+<div class="actions"><div class="row"><button class="light" onclick="cmd('paste')"><i data-i="paste"></i>Coller</button><button id="photo" hidden onclick="cmd('photos')"><i data-i="image"></i>Photos</button></div><button class="primary" id="send" onclick="send()" disabled>Envoyer<i data-i="send"></i></button></div>
+</section>
+</main>
+<section class="card bar"><div class="tile"><i data-i="copy"></i></div>
+<div class="copyInfo"><strong>Presse-papiers partagé</strong><p id="syncText"></p><div id="pulse"></div></div>
+<button id="keyboardBtn" class="phone light" onclick="keyboardHelp()">Configurer le clavier</button>
+<button role="switch" aria-checked="true" id="switch" onclick="toggleSync()">Activé</button></section>
+<div id="qrPanel" hidden><section class="card" role="dialog" aria-modal="true">
+<h2>Relier mon téléphone</h2><p>Dans Lumo sur Android, touchez « Scanner le QR code » et visez ce carré.</p>
+<canvas id="qrCanvas" aria-label="QR code de connexion à usage unique"></canvas>
+<div id="expires" class="sub"></div><p>Gardez ce code privé. Le téléphone qui le scanne pourra échanger des fichiers et, si activé, le texte copié.</p>
+<button class="border" onclick="closeQr()">Fermer</button></section></div>
+<div id="kbdHelp" hidden><section class="card" role="dialog" aria-modal="true">
+<div class="top"><h2>Copier depuis toute appli</h2><button aria-label="Fermer" onclick="$('kbdHelp').hidden=true"><i data-i="close"></i></button></div>
+<p>Android autorise le clavier sélectionné à lire le presse-papiers en arrière-plan. Le clavier AZERTY Lumo ne transmet que le texte copié pendant la synchronisation. Il ne transmet pas vos frappes.</p>
+<button class="light" onclick="cmd('settings')">1. Activer Lumo dans les réglages</button>
+<button class="primary" onclick="cmd('keyboard')">2. Choisir Lumo comme clavier</button>
+<p>Vous préférez votre clavier habituel ? Le texte du PC arrive directement. Pour l’autre sens, revenez dans Lumo après avoir copié.</p>
+<button class="border" onclick="$('kbdHelp').hidden=true">Fermer</button></section></div>
+<section class="card history"><div class="top"><h2>Transferts récents</h2><button id="clear" hidden onclick="clearList()" title="Effacer l’historique de cette session" class="sub"><i data-i="trash"></i>Effacer</button></div><div class="empty" id="empty"><div class="tile"><i data-i="tray"></i></div><div><strong>Aucun transfert pour le moment</strong><p>Vos envois et réceptions apparaîtront ici.</p></div></div><div id="list"></div></section>
+<div class="info"><i data-i="lock"></i>Transferts chiffrés entre vos deux appareils</div>
+</div>
+<div id="overlay" hidden><section class="card" role="dialog" aria-modal="true"><h2 id="modalTitle">Vérifier les appareils</h2><p id="detail"></p><div id="code"></div><div class="actions"><button id="cancel" class="border">Refuser</button><button class="primary" id="accept">Confirmer</button></div></section></div>
+<div id="veil" hidden>Déposer dans Lumo</div><div id="toast" hidden role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),mobile=!!window.Lumo;
+document.body.classList.toggle("mobile",mobile);
+const icons={
+qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v2h-2zM20 14v3M14 20h3M20 20h1",
+folder:"M3 7V5a1 1 0 011-1h5l2 3h9a1 1 0 011 1v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7ZM3 10H21",
+copy:"M9 8h10a2 2 0 012 2v9a2 2 0 01-2 2H9a2 2 0 01-2-2v-9a2 2 0 012-2ZM16 5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2",
+paste:"M8 5H5a1 1 0 00-1 1v14a1 1 0 001 1h14a1 1 0 001-1V6a1 1 0 00-1-1H16M8 3h8v5H8zM8 12h8M8 16h6",
+send:"M21 3L3 10l8 3 3 8 7-18ZM11 13 21 3",
+file:"M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h5",
+type:"M4 8V5h16v3M12 5v14M8 19h8",
+image:"M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M17 8a1 1 0 110 2 1 1 0 010-2",
+upload:"M12 16V3M6 9l6-6 6 6M4 16v4h16v-4",
+refresh:"M20 10a8 8 0 10-1 6M20 5v5h-5",
+lock:"M5 10h14v11H5zM8 10V7a4 4 0 018 0v3M12 14v3",
+tray:"M3 13l4-9h10l4 9v6H3zM3 13h6a3 3 0 006 0h6",
+wifi:"M2 8a16 16 0 0120 0M5 12a11 11 0 0114 0M8.5 15.5a6 6 0 017 0M12 19h.01",
+unlink:"M12 3v9M7 6a8 8 0 1010 0",
+trash:"M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7",
+close:"M6 6L18 18M6 18L18 6",check:"M4 12l5 5L20 6"
+};
+function icon(k,n=18){return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+document.querySelectorAll("i[data-i]").forEach(i=>i.outerHTML=icon(i.dataset.i,i.dataset.i==="tray"?26:18));
+function cmd(op,data=""){const s=JSON.stringify({op,data});if(mobile)window.Lumo.post(s);else window.ipc.postMessage(s)}
+function put(id,s){$(id).textContent=s}
+let timer,scanTimer,connectTimer,online=false,fileMode=false,connecting=false,pairing=false;
+let qrTimer,localSync=true,remoteSync=false,keyboard="off";
+put("qrLabel",mobile?"Scanner le QR code":"Afficher mon QR code");
+function keyboardHelp(){
+ if(keyboard==="active"){cmd("keyboard");return}
+ $("kbdHelp").hidden=false
+}
+function renderSync(){
+ $("switch").setAttribute("aria-checked",String(localSync));put("switch",localSync?"Activé":"En pause");
+ put("keyboardBtn",keyboard==="active"?"Changer de clavier":"Configurer le clavier");
+ $("keyboardBtn").hidden=keyboard!=="active";
+ const direct=!mobile||keyboard==="active";
+ put("syncText",!localSync?"Les nouvelles copies restent sur cet appareil.":online&&!remoteSync?"En pause sur l’autre appareil.":!online?"Une fois connecté, le texte copié sera partagé automatiquement. Pensez aux données sensibles.":direct?"Copiez du texte sur un appareil et collez-le sur l’autre.":"PC → téléphone automatique. Dans l’autre sens, touchez « Copier vers le PC » dans la notification.");
+ if(!online||!localSync||!remoteSync)put("pulse","");
+}
+function toggleSync(){localSync=!localSync;renderSync();cmd("sync",localSync?"1":"0")}
+function closeQr(){
+ clearInterval(qrTimer);
+ if(!$("qrPanel").hidden)cmd("cancelQr");
+ $("qrPanel").hidden=true;$("qrCanvas").width=1;
+}
+function showQr(rows){
+ if(online||pairing){cmd("cancelQr");return}
+ const c=$("qrCanvas"),scale=8;
+ c.width=c.height=(rows.length+8)*scale;
+ const g=c.getContext("2d");
+ g.fillStyle="white";g.fillRect(0,0,c.width,c.height);g.fillStyle="#12142d";
+ rows.forEach((line,y)=>[...line].forEach((v,x)=>{if(v==="1")g.fillRect((x+4)*scale,(y+4)*scale,scale,scale)}));
+ $("qrPanel").hidden=false;const end=Date.now()+120000;
+ const tick=()=>{let t=Math.ceil((end-Date.now())/1000);if(t<1){closeQr();toast("QR expiré. Affichez un nouveau code.");return}put("expires","Code à usage unique · "+Math.floor(t/60)+" min "+String(t%60).padStart(2,"0")+" s")};
+ clearInterval(qrTimer);tick();qrTimer=setInterval(tick,500)
+}
+const files=new Map(),historyMap=new Map();
+function toast(s){clearTimeout(timer);put("toast",s);$("toast").hidden=false;timer=setTimeout(()=>$("toast").hidden=true,3400)}
+function bytes(size){let n=+size||0,i=0;while(n>=1024&&i<3){i++;n/=1024}return n.toLocaleString("fr-FR",{maximumFractionDigits:1})+" "+["o","Ko","Mo","Go"][i]}
+function fileIcon(n){return /\.(png|webp|gif|jpe?g|avif|heic|bmp)$/i.test(n)?"image":"file"}
+function mode(f){fileMode=f;$("textTab").classList.toggle("active",!f);$("fileTab").classList.toggle("active",f);$("textArea").hidden=f;$("fileArea").hidden=!f;$("photo").hidden=!f;update()}
+function update(){
+ const n=$("draft").value.length;
+ put("chars",n.toLocaleString("fr-FR")+" caractère"+(n>1?"s":""));
+ put("fileLabel","Fichiers"+(files.size?" ("+files.size+")":""));
+ $("send").disabled=fileMode?!files.size:!n;
+ put("choose",files.size?"Ajouter des fichiers":"Choisir des fichiers");
+}
+$("draft").oninput=update;
+function send(){
+ if(!$("overlay").hidden||!$("kbdHelp").hidden||!$("qrPanel").hidden||$("send").disabled)return;
+ if(!online){toast("Reliez les deux appareils avant l’envoi.");window.scrollTo({top:0,behavior:"smooth"});return}
+ if(fileMode){
+ for(const k of files.keys())cmd("file",k);
+ if(mobile)toast("Préparation de l’envoi…");
+ files.clear();$("selection").replaceChildren()
+ }else{
+ const text=$("draft").value;
+ if(new Blob([text]).size>2097152){toast("Ce texte dépasse 2 Mio. Envoyez-le en fichier.");return}
+ cmd("text",text);$("draft").value="";
+ }
+ update()
+}
+function stage(v){
+ if(files.size>=50||+v.size>4294967296){cmd("remove",v.key);toast("Maximum 50 fichiers par envoi et 4 Gio par fichier.");return}
+ files.set(v.key,v);
+ const row=document.createElement("div");row.className="entry";
+ row.innerHTML='<div class="tile">'+icon(fileIcon(v.name))+'</div><div class="meta"><div class="ellipsis"></div><small></small></div><button class="icon" aria-label="Retirer">'+icon("close")+'</button>';
+ row.querySelector(".ellipsis").textContent=v.name;row.querySelector("small").textContent=bytes(v.size);
+ row.querySelector("button").onclick=()=>{files.delete(v.key);row.remove();cmd("remove",v.key);update()};
+ $("selection").append(row);mode(true)
+}
+function record(v){
+ const id=(v.out?"o":"i")+v.item.id;
+ let r=historyMap.get(id);
+ if(!r){
+ const el=document.createElement("div");el.className="entry"+(v.out?"":" incoming");
+ el.innerHTML='<div class="tile"></div><div class="meta"><div class="ellipsis"></div><small></small><progress></progress></div><button class="light" hidden></button>';
+ r={el,out:!!v.out,time:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})};
+ historyMap.set(id,r);$("list").prepend(el);$("empty").hidden=true;
+ if(historyMap.size>80){for(const [k,old] of historyMap){if(old.done||old.fail){old.el.remove();historyMap.delete(k);break}}}
+ }
+ r.h=v.item;r.at=v.at||0;
+ if(v.e==="done"){r.done=true;r.body=v.body}
+ draw(r)
+}
+function draw(r){
+ const el=r.el,h=r.h,b=el.querySelector("button"),p=el.querySelector("progress");
+ el.querySelector(".tile").innerHTML=icon(h.text?"type":fileIcon(h.name),21);
+ const label=el.querySelector(".ellipsis");
+ label.textContent=h.text?(r.body?r.body.slice(0,150):"Texte"):h.name;
+ const sub=el.querySelector("small");
+ sub.textContent=(r.fail?"Interrompu":r.done?(r.out?"Envoyé":"Reçu"):(r.out?"Envoi":"Réception"))+" · "+bytes(h.size)+" · "+r.time;
+ sub.className=r.fail?"fail":r.done?"done":"";
+ p.hidden=!!(r.done||r.fail);p.max=h.size||1;p.value=r.at||0;
+ if(h.text&&r.body!=null){
+ b.hidden=false;b.innerHTML=icon("copy",16)+"Copier";b.onclick=()=>cmd("copy",r.body);
+ label.style.cursor="pointer";label.title="Lire le texte";label.onclick=()=>showText(r.body)
+ }else if(!h.text&&r.done&&!r.out){
+ b.hidden=false;b.innerHTML=icon("folder");b.setAttribute("aria-label","Voir les téléchargements");b.onclick=()=>cmd("folder")
+ }
+ if(r.done||r.fail)$("clear").hidden=false;
+}
+function clearList(){for(const [k,r] of historyMap){if(r.done||r.fail){r.el.remove();historyMap.delete(k)}}$("empty").hidden=historyMap.size>0;$("clear").hidden=true;toast("Historique effacé. Les fichiers sont conservés.")}
+function showText(t){
+ if(pairing)return;
+ $("overlay").hidden=false;put("modalTitle","Texte");put("detail",t);$("code").hidden=true;put("cancel","Fermer");put("accept","Copier");$("accept").disabled=false;
+ $("cancel").onclick=()=>$("overlay").hidden=true;
+ $("accept").onclick=()=>{cmd("copy",t);$("overlay").hidden=true}
+}
+function pair(v){
+ closeQr();$("kbdHelp").hidden=true;
+ connecting=false;pairing=true;clearTimeout(connectTimer);
+ $("overlay").hidden=false;$("code").hidden=false;put("modalTitle","Vérifier les appareils");
+ put("detail","Confirmez sur les deux appareils uniquement si les codes sont identiques.\n\nAppareil distant · "+v.ip);
+ put("code",v.code);put("cancel","Refuser");put("accept","Confirmer");$("accept").disabled=false;
+ $("cancel").onclick=()=>{cmd("disconnect");$("overlay").hidden=true};
+ $("accept").onclick=()=>{cmd("approve");$("accept").disabled=true;put("accept","En attente…")};
+}
+function connection(on,ip){
+ online=on;connecting=false;pairing=false;clearTimeout(connectTimer);$("join").disabled=false;
+ $("overlay").hidden=true;document.body.classList.toggle("on",on);
+ put("status",on?"Connecté":"En attente");put("peer",ip||"");
+ put("peerLabel",mobile?"PC Windows":"Téléphone Android");
+ put("title",on?"Appareils connectés":mobile?"Relier mon PC":"Relier mon téléphone");
+ put("hint",on?"La connexion est chiffrée. Gardez Lumo ouvert sur les deux appareils.":mobile?"Sur le même Wi-Fi, affichez le QR code dans Lumo sur Windows.":"Ouvrez Lumo sur Android et scannez votre code sur le même Wi-Fi.");
+ closeQr();remoteSync=false;renderSync();
+ if(!on)for(const r of historyMap.values()){if(!r.done){r.fail=true;draw(r)}}
+}
+function join(ip){
+ if(connecting||pairing||online)return;
+ $("ip").value=ip;connecting=true;$("join").disabled=true;put("status","Connexion…");cmd("connect",ip);
+ connectTimer=setTimeout(()=>{if(connecting){connection(false);toast("Aucune réponse du PC.")}},12000)
+}
+$("form").onsubmit=e=>{e.preventDefault();join($("ip").value.trim())};
+function searching(){
+ $("found").replaceChildren();put("search","Recherche de PC à proximité…");
+ clearTimeout(scanTimer);scanTimer=setTimeout(()=>{if(!$("found").children.length)put("search","Entrez l’adresse affichée sur le PC.")},2500)
+}
+function scan(){if(mobile)searching();else toast("Adresses actualisées");cmd("scan")}
+window.dispatchLumo=v=>{
+ switch(v.e){
+ case "qr":showQr(v.rows);break;
+ case "keyboard":keyboard=v.state;if(keyboard==="active")$("kbdHelp").hidden=true;renderSync();break;
+ case "sync":localSync=v.enabled;remoteSync=v.remote;renderSync();break;
+ case "linking":connecting=true;put("status","Connexion…");break;
+ case "pulse":if(online&&localSync&&remoteSync)put("pulse",(v.out?"Dernière copie locale":"Texte prêt à coller")+" · "+new Date().toLocaleTimeString("fr-FR"));break;
+ case "host":
+ const ips=v.ips||[];put("ips",!v.serving?"Port indisponible":ips.length?ips.join(" · "):"Wi-Fi non détecté");
+ $("copyIp").hidden=!ips.length||!v.serving;$("copyIp").onclick=()=>cmd("copy",ips[0]);
+ if(!v.serving)put("hint","Fermez l’autre fenêtre de Lumo, puis actualisez cette page.");
+ else put("hint",ips.length?"Ouvrez Lumo sur Android et scannez votre code sur le même Wi-Fi.":"Connectez ce PC au même réseau local que le téléphone, puis actualisez.");
+ break;
+ case "found":
+ if([...$("found").children].some(b=>b.textContent===v.ip))break;
+ const btn=document.createElement("button");btn.textContent=v.ip;btn.onclick=()=>join(v.ip);$("found").append(btn);put("search","Choisissez un PC ou entrez son adresse.");break;
+ case "pair":pair(v);break;
+ case "online":connection(true,v.ip);toast("Connexion établie");break;
+ case "reconnecting":connection(false);put("status","Reconnexion…");put("hint","Recherche du PC sur le réseau. La connexion reprendra automatiquement.");break;
+ case "offline":{const old=online;connection(false);toast(old?"Appareils déconnectés.":"Connexion annulée. Vérifiez les versions ou créez un nouveau QR code.");break}
+ case "error":if(connecting)connection(false);toast(v.msg);break;
+ case "copied":toast("Texte copié");break;
+ case "drag":$("veil").hidden=!v.on;break;
+ case "stage":stage(v);break;
+ case "paste":mode(false);$("draft").value=v.body;update();break;
+ case "done":case "progress":record(v);break;
+ case "written":case "ack":{
+ const r=historyMap.get("o"+v.id);if(!r)break;
+ if(v.e==="ack")r.done=true;else{r.body=v.body;r.at=r.h.size}draw(r);break}
+ }
+};
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!$("qrPanel").hidden){closeQr();return}
+ if(e.key==="Escape"&&!$("kbdHelp").hidden){$("kbdHelp").hidden=true;return}
+ if(e.key==="Escape"&&!$("overlay").hidden)$("cancel").click();
+ if(e.ctrlKey&&e.key==="Enter"){e.preventDefault();send()}
+ if(!mobile&&e.ctrlKey&&e.key.toLowerCase()==="v"&&document.activeElement!==$("draft")&&$("overlay").hidden){e.preventDefault();cmd("paste")}
+});
+$("draft").onpaste=e=>{if(!mobile&&e.clipboardData.files.length){e.preventDefault();cmd("paste")}};
+connection(false);if(mobile)searching();cmd("ready");
+
+
+</script></body></html>
+
